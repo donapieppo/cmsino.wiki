@@ -18,7 +18,7 @@ and can be created my migration
 The control of who can modify what can be defined by 
 CanCan Ability
 
-  $ rails g cancan:ability
+    $ rails g cancan:ability
 
 Give everyone all rights just for testing purpose (can :update, :all).
 
@@ -28,7 +28,7 @@ method (needed for cancan) if you don't have one.
 
 Now create a simple home page
 
-  $ rails g controller home index
+    $ rails g controller home index
 
 and modify app/controllers/home_controller.rb
 ```rails
