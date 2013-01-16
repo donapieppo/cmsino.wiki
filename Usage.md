@@ -44,4 +44,12 @@ and app/views/home/index.html.erb
 When you visit the page cmsino create the content
 in database and permit you to change it.
 
+If you add 
+```js
+//= require nicedit/nicEdit.js
+```
+you get http://nicedit.com/ menu in form.
+
+
+
 
