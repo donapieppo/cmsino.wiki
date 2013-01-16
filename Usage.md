@@ -12,8 +12,8 @@ The structure of the database is pretty simple.
 ```
 and can be created my migration 
 
-  $ rake cmsino_engine:install:migrations 
-  $ rake db:migrate
+    $ rake cmsino_engine:install:migrations 
+    $ rake db:migrate
 
 The control of who can modify what can be defined by 
 CanCan Ability
