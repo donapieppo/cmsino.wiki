@@ -1,16 +1,8 @@
-Add cmsino and cancan to Gemfile in your Rails project and bunlde install.
+Add cmsino to Gemfile in your Rails project and bunlde install.
 
 In cmsino you have **pages**, **contents** (snippets), and **common_contents** (snippets usable in more than one page). They are automatically created in db when needed.
-The structure of the database is pretty simple.
-```rails
-    create_table :cmsino_contents do |t|
-      t.string   :page
-      t.string   :name
-      t.text     :text
-      t.string   :type
-      t.timestamps
-```
-and can be created my migration 
+
+Use migration do add new tables to the databaseof your application:
 
     $ rake cmsino_engine:install:migrations 
     $ rake db:migrate
@@ -20,11 +12,32 @@ CanCan Ability
 
     $ rails g cancan:ability
 
-Give everyone all rights just for testing purpose (can :update, :all).
+Give everyone all rights just for testing purpose (can :update, :all)
+
+```
+class Ability
+  include CanCan::Ability
+
+  def initialize(user)
+    can :update, :all
+  end
+end
+```
 
 In app/controllers/application_controller.rb
 include CmsinoHelper and define a curent_user
 method (needed for cancan) if you don't have one.
+
+For example 
+
+``` 
+class ApplicationController < ActionController::Base
+  protect_from_forgery with: :exception
+    
+  include CmsinoHelper
+
+end 
+```
 
 Now create a simple home page
 
