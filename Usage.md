@@ -26,7 +26,8 @@ end
 
 In app/controllers/application_controller.rb
 include CmsinoHelper and define a curent_user
-method (needed for cancan) if you don't have one.
+method (needed for cancan) if you don't have one
+(or use [devise](https://github.com/plataformatec/devise) gem).
 
 For example 
 
@@ -35,7 +36,6 @@ class ApplicationController < ActionController::Base
   protect_from_forgery with: :exception
     
   include CmsinoHelper
-
 end 
 ```
 
